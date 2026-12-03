@@ -1,5 +1,4 @@
-#신뢰 정책 작성
-
+# 기존 리소스 조회: VPC, 서브넷, AMI, IAM 정책  
 data "aws_vpc" "default" {
   default = true
 }
