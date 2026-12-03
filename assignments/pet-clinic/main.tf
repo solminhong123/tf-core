@@ -58,7 +58,11 @@ resource "aws_instance" "this" {
   vpc_security_group_ids      = [aws_security_group.this.id]
   iam_instance_profile        = aws_iam_instance_profile.this.name
 
-  # 권한 정책 연결이 끝난 뒤에 EC2를 띄움
+  # 부팅 시 WAS 설치 + systemd 등록 스크립트
+  user_data_base64 = local.instance.user_data_base64
+  # 스크립트가 바뀌면 인스턴스를 새로 만들어서 다시 실행되게 함
+  user_data_replace_on_change = true
+
   depends_on = [aws_iam_role_policy_attachment.this]
 
   tags = {
