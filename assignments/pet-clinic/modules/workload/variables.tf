@@ -18,6 +18,21 @@ variable "asg_target_group_arns" {
   type        = list(string)
 }
 
+variable "asg_min_size" {
+  description = "ASG 최소 인스턴스 수 (env factor)"
+  type        = number
+}
+
+variable "asg_max_size" {
+  description = "ASG 최대 인스턴스 수 (env factor)"
+  type        = number
+}
+
+variable "asg_desired_capacity" {
+  description = "ASG 희망 인스턴스 수 (env factor)"
+  type        = number
+}
+
 variable "asg_deploy_version" {
   description = "배포 버전. 바꾸면 ASG 태그가 바뀌어 instance refresh가 실행된다"
   type        = string

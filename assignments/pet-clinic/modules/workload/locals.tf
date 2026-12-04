@@ -5,9 +5,10 @@ locals {
   asg = {
     name = "app"
 
-    min_size         = 2
-    max_size         = 4
-    desired_capacity = 2
+    # env factor: 환경마다 다르므로 root에서 입력받는다
+    min_size         = var.asg_min_size
+    max_size         = var.asg_max_size
+    desired_capacity = var.asg_desired_capacity
 
     subnet_ids        = var.asg_subnet_ids
     target_group_arns = var.asg_target_group_arns

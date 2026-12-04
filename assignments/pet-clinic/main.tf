@@ -30,6 +30,9 @@ module "workload" {
   asg_subnet_ids        = [module.network.subnet["private-a"].id, module.network.subnet["private-c"].id]
   asg_target_group_arns = [module.platform.lb["app"].target_group_arn]
   asg_deploy_version    = local.infra.asg.deploy_version
+  asg_min_size          = local.infra.asg.min_size
+  asg_max_size          = local.infra.asg.max_size
+  asg_desired_capacity  = local.infra.asg.desired_capacity
 
   lt_instance_type                   = local.infra.lt.instance_type
   lt_instance_profile_name           = module.platform.iam["instance"].instance_profile_name
