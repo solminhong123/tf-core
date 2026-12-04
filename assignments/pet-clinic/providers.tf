@@ -7,14 +7,14 @@ terraform {
       version = "~> 6.0"
     }
   }
+  # Partial Backend: key는 env.<환경>.backend.hcl에서 지정한다
+  #   terraform init -backend-config=env.dev.backend.hcl -reconfigure
   backend "s3" {
     bucket       = "tf-core-tfstate-kdt23"
-    key          = "petclinic/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true
     use_lockfile = true
   }
-
 }
 
 provider "aws" {
